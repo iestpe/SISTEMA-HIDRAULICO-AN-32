@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Simulador Tren de Aterrizaje AN-32B
+</title>
+
+<link
+rel="stylesheet"
+href="estilo.css">
+
+</head>
+
+
+<body>
+
+
+<header class="barra-superior">
+
+<div>
+<span class="estado-dot"></span>
+SIMULADOR ACTIVO
+</div>
+
+<div>
+ANTONOV AN-32B
+</div>
+
+</header>
+
+
+
+<main class="simulador">
+
+
+<div class="cabecera-simulador">
+
+<div>
+
+<p class="subtitulo">
+MÓDULO DE ENTRENAMIENTO 02
+</p>
+
+<h1>
+TREN DE ATERRIZAJE
+</h1>
+
+</div>
+
+
+<a
+href="index.html"
+class="volver">
+
+← MENÚ PRINCIPAL
+
+</a>
+
+</div>
+
+
+
+<div class="panel-simulador">
+
+
+<section class="pantalla-avion">
+
+
+<div style="text-align:center">
+
+
+<div class="avion-css">
+
+<div class="fuselaje"></div>
+
+<div class="ala"></div>
+
+
+<!-- TREN NARIZ -->
+
+<div
+id="trenNariz"
+style="
+position:absolute;
+width:5px;
+height:65px;
+background:#aeb9be;
+left:110px;
+top:100px;
+transition:1.8s;
+transform-origin:top;
+">
+
+<div style="
+position:absolute;
+width:24px;
+height:24px;
+border-radius:50%;
+background:#15191b;
+bottom:-12px;
+left:-9px;
+border:4px solid #65747b;
+">
+</div>
+
+</div>
+
+
+
+<!-- TREN PRINCIPAL -->
+
+<div
+id="trenPrincipal"
+style="
+position:absolute;
+width:6px;
+height:75px;
+background:#aeb9be;
+left:335px;
+top:100px;
+transition:1.8s;
+transform-origin:top;
+">
+
+<div style="
+position:absolute;
+width:32px;
+height:32px;
+border-radius:50%;
+background:#15191b;
+bottom:-15px;
+left:-13px;
+border:5px solid #65747b;
+">
+</div>
+
+</div>
+
+
+</div>
+
+
+
+<div
+id="estadoVisual"
+style="
+font-size:30px;
+font-family:monospace;
+color:#42ff8b;
+margin-top:40px;
+">
+
+● ● ●
+<br>
+
+<span style="
+font-size:12px;
+letter-spacing:3px;
+">
+
+TREN ABAJO Y ASEGURADO
+
+</span>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<aside class="panel-control">
+
+
+<h2>
+PALANCA DE TREN
+</h2>
+
+
+
+<div
+class="botones-control"
+style="grid-template-columns:1fr;">
+
+<button
+class="btn-control"
+onclick="subirTren()">
+
+▲
+<br>
+UP — RETRACCIÓN
+
+</button>
+
+
+<button
+class="btn-control"
+onclick="neutral()">
+
+●
+<br>
+NEUTRAL
+
+</button>
+
+
+<button
+class="btn-control activo"
+onclick="bajarTren()">
+
+▼
+<br>
+DOWN — EXTENSIÓN
+
+</button>
+
+</div>
+
+
+
+<div class="instrumento">
+
+<small>
+POSICIÓN DEL TREN
+</small>
+
+<div
+class="valor"
+id="posicionTren">
+
+DOWN
+
+</div>
+
+</div>
+
+
+
+<div class="instrumento">
+
+<small>
+INDICACIÓN
+</small>
+
+<div
+class="valor"
+id="luces">
+
+● ● ● VERDE
+
+</div>
+
+</div>
+
+
+
+<div class="instrumento">
+
+<small>
+PRESIÓN HIDRÁULICA
+</small>
+
+<div class="valor">
+
+150 kgf/cm²
+
+</div>
+
+</div>
+
+
+
+<div class="instrumento">
+
+<small>
+TIEMPO DE OPERACIÓN
+</small>
+
+<div
+class="valor"
+id="tiempo">
+
+0.0 s
+
+</div>
+
+</div>
+
+
+</aside>
+
+
+</div>
+
+</main>
+
+
+
+<script>
+
+
+let intervalo;
+
+
+function cronometro(duracion){
+
+    clearInterval(intervalo);
+
+    let inicio =
+    Date.now();
+
+
+    intervalo =
+    setInterval(()=>{
+
+        let tiempo =
+        (Date.now()-inicio)/1000;
+
+        document
+        .getElementById("tiempo")
+        .innerHTML =
+        tiempo.toFixed(1)+" s";
+
+
+        if(tiempo>=duracion){
+
+            clearInterval(intervalo);
+
+        }
+
+    },100);
+
+}
+
+
+
+function subirTren(){
+
+    let nariz =
+    document.getElementById("trenNariz");
+
+    let principal =
+    document.getElementById("trenPrincipal");
+
+    let luces =
+    document.getElementById("luces");
+
+    let estado =
+    document.getElementById("estadoVisual");
+
+
+    luces.innerHTML =
+    "● AMARILLO";
+
+    luces.style.color =
+    "#ffd34d";
+
+
+    estado.innerHTML =
+    "●<br><span style='font-size:12px'>TREN EN TRÁNSITO</span>";
+
+    estado.style.color =
+    "#ffd34d";
+
+
+    cronometro(4.5);
+
+
+    nariz.style.transform =
+    "rotate(-90deg) scale(.4)";
+
+    principal.style.transform =
+    "rotate(90deg) scale(.4)";
+
+
+    setTimeout(()=>{
+
+        document
+        .getElementById("posicionTren")
+        .innerHTML =
+        "UP";
+
+        luces.innerHTML =
+        "LUCES APAGADAS";
+
+        luces.style.color =
+        "#778991";
+
+        estado.innerHTML =
+        "○ ○ ○<br><span style='font-size:12px'>TREN ARRIBA Y ASEGURADO</span>";
+
+        estado.style.color =
+        "#8da0aa";
+
+    },4500);
+
+}
+
+
+
+function bajarTren(){
+
+    let nariz =
+    document.getElementById("trenNariz");
+
+    let principal =
+    document.getElementById("trenPrincipal");
+
+    let luces =
+    document.getElementById("luces");
+
+    let estado =
+    document.getElementById("estadoVisual");
+
+
+    luces.innerHTML =
+    "● AMARILLO";
+
+    luces.style.color =
+    "#ffd34d";
+
+
+    estado.innerHTML =
+    "●<br><span style='font-size:12px'>TREN EN TRÁNSITO</span>";
+
+    estado.style.color =
+    "#ffd34d";
+
+
+    cronometro(5);
+
+
+    nariz.style.transform =
+    "rotate(0deg) scale(1)";
+
+    principal.style.transform =
+    "rotate(0deg) scale(1)";
+
+
+    setTimeout(()=>{
+
+        document
+        .getElementById("posicionTren")
+        .innerHTML =
+        "DOWN";
+
+        luces.innerHTML =
+        "● ● ● VERDE";
+
+        luces.style.color =
+        "#42ff8b";
+
+
+        estado.innerHTML =
+        "● ● ●<br><span style='font-size:12px'>TREN ABAJO Y ASEGURADO</span>";
+
+        estado.style.color =
+        "#42ff8b";
+
+    },5000);
+
+}
+
+
+
+function neutral(){
+
+    document
+    .getElementById("posicionTren")
+    .innerHTML =
+    "NEUTRAL";
+
+}
+
+</script>
+
+
+</body>
+</html>

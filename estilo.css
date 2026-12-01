@@ -1,0 +1,592 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --fondo:#05090d;
+    --panel:#0b1218;
+    --panel2:#111b23;
+    --borde:#263844;
+    --texto:#e8f1f5;
+    --secundario:#8da0aa;
+    --verde:#42ff8b;
+    --amarillo:#ffd34d;
+    --rojo:#ff4d4d;
+    --azul:#3dc5ff;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at top,#172632 0%,#080d12 45%,#020405 100%);
+    color:var(--texto);
+    min-height:100vh;
+}
+
+
+/* ============================= */
+/* BARRA SUPERIOR */
+/* ============================= */
+
+.barra-superior{
+    height:55px;
+    padding:0 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#060a0d;
+    border-bottom:1px solid #263844;
+
+    font-size:12px;
+    letter-spacing:2px;
+    color:#a9bac4;
+}
+
+.estado-dot{
+    display:inline-block;
+    width:8px;
+    height:8px;
+    background:#42ff8b;
+    border-radius:50%;
+    margin-right:10px;
+
+    box-shadow:0 0 10px #42ff8b;
+}
+
+
+/* ============================= */
+/* MENU PRINCIPAL */
+/* ============================= */
+
+.menu-principal{
+    width:92%;
+    max-width:1250px;
+    margin:auto;
+}
+
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:65px 20px 40px;
+}
+
+.insignia{
+    display:inline-block;
+
+    border:1px solid #3dc5ff;
+    color:#3dc5ff;
+
+    padding:8px 20px;
+    border-radius:4px;
+
+    font-size:12px;
+    letter-spacing:4px;
+
+    margin-bottom:18px;
+}
+
+.subtitulo{
+    color:#7f939e;
+    letter-spacing:5px;
+    font-size:11px;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:46px;
+    letter-spacing:3px;
+    line-height:1.15;
+}
+
+.hero h1 span{
+    color:#3dc5ff;
+
+    text-shadow:
+        0 0 10px rgba(61,197,255,.3);
+}
+
+.descripcion{
+    max-width:650px;
+    margin:22px auto 0;
+
+    color:#8fa2ad;
+    line-height:1.7;
+}
+
+
+/* ============================= */
+/* SELECCIÓN */
+/* ============================= */
+
+.seleccion{
+    margin-top:25px;
+}
+
+.seleccion h2{
+    text-align:center;
+    font-size:15px;
+    letter-spacing:4px;
+}
+
+.texto-seleccion{
+    text-align:center;
+    color:#758894;
+    font-size:13px;
+    margin-top:10px;
+}
+
+
+/* ============================= */
+/* TARJETAS */
+/* ============================= */
+
+.tarjetas{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+
+    margin-top:35px;
+}
+
+.tarjeta{
+    position:relative;
+
+    min-height:360px;
+
+    padding:35px;
+
+    text-decoration:none;
+    color:white;
+
+    background:
+        linear-gradient(145deg,#101a21,#080d12);
+
+    border:1px solid #263844;
+    border-radius:10px;
+
+    transition:.35s;
+
+    overflow:hidden;
+}
+
+.tarjeta::before{
+    content:"";
+    position:absolute;
+
+    width:200px;
+    height:200px;
+
+    background:#3dc5ff;
+
+    filter:blur(130px);
+    opacity:.08;
+
+    right:-50px;
+    top:-50px;
+}
+
+.tarjeta:hover{
+    transform:translateY(-8px);
+
+    border-color:#3dc5ff;
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.5),
+        0 0 20px rgba(61,197,255,.12);
+}
+
+.numero-modulo{
+    font-size:10px;
+    letter-spacing:3px;
+    color:#3dc5ff;
+}
+
+.icono-grande{
+    font-size:75px;
+
+    margin:30px 0 15px;
+
+    color:#dbe8ee;
+
+    text-shadow:
+        0 0 20px rgba(61,197,255,.25);
+}
+
+.tarjeta h3{
+    letter-spacing:2px;
+    font-size:21px;
+}
+
+.tarjeta p{
+    margin-top:15px;
+
+    color:#8fa1ab;
+    line-height:1.6;
+
+    min-height:55px;
+}
+
+.datos-tarjeta{
+    display:flex;
+    gap:8px;
+
+    margin:20px 0;
+}
+
+.datos-tarjeta span{
+    padding:5px 10px;
+
+    border:1px solid #344853;
+
+    border-radius:3px;
+
+    font-size:11px;
+    color:#9cb1bc;
+}
+
+.tarjeta button{
+    width:100%;
+
+    padding:14px;
+
+    background:transparent;
+
+    border:1px solid #3dc5ff;
+
+    color:#3dc5ff;
+
+    font-weight:bold;
+    letter-spacing:2px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.tarjeta:hover button{
+    background:#3dc5ff;
+    color:#021018;
+}
+
+
+/* ============================= */
+/* ESTADO */
+/* ============================= */
+
+.estado-sistema{
+    margin:45px 0;
+
+    padding:20px;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    background:#080d11;
+
+    border:1px solid #1f303a;
+}
+
+.estado-sistema div{
+    padding:10px 20px;
+    border-right:1px solid #24343d;
+}
+
+.estado-sistema div:last-child{
+    border:none;
+}
+
+.estado-sistema small{
+    display:block;
+
+    color:#61747f;
+
+    font-size:9px;
+    letter-spacing:2px;
+
+    margin-bottom:7px;
+}
+
+.estado-sistema strong{
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.verde{
+    color:#42ff8b;
+}
+
+
+/* ============================= */
+/* SIMULADORES */
+/* ============================= */
+
+.simulador{
+    width:94%;
+    max-width:1400px;
+
+    margin:25px auto;
+}
+
+.cabecera-simulador{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.cabecera-simulador h1{
+    font-size:22px;
+    letter-spacing:3px;
+}
+
+.volver{
+    color:#3dc5ff;
+    text-decoration:none;
+
+    border:1px solid #31515f;
+
+    padding:10px 18px;
+
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+
+/* PANEL */
+
+.panel-simulador{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.pantalla-avion,
+.panel-control{
+    background:#080d11;
+
+    border:1px solid #24343d;
+
+    border-radius:8px;
+}
+
+.pantalla-avion{
+    min-height:580px;
+
+    position:relative;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        linear-gradient(rgba(61,197,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(61,197,255,.035) 1px,transparent 1px),
+        radial-gradient(circle,#14232d,#05090c);
+
+    background-size:
+        35px 35px,
+        35px 35px,
+        auto;
+}
+
+.panel-control{
+    padding:25px;
+}
+
+.panel-control h2{
+    font-size:13px;
+
+    letter-spacing:3px;
+
+    color:#8da0aa;
+
+    border-bottom:1px solid #263844;
+
+    padding-bottom:15px;
+}
+
+
+/* ============================= */
+/* AVIÓN CSS */
+/* ============================= */
+
+.avion-css{
+    position:relative;
+
+    width:550px;
+    height:170px;
+}
+
+.fuselaje{
+    position:absolute;
+
+    width:450px;
+    height:60px;
+
+    background:
+        linear-gradient(#dce4e8,#7e8b92);
+
+    border-radius:
+        80% 25% 25% 80%;
+
+    left:45px;
+    top:55px;
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,.6);
+}
+
+.ala{
+    position:absolute;
+
+    width:280px;
+    height:40px;
+
+    background:#7b898f;
+
+    left:165px;
+    top:75px;
+
+    transform:skewX(-25deg);
+
+    border-radius:5px;
+}
+
+.flap-visual{
+    position:absolute;
+
+    width:145px;
+    height:18px;
+
+    background:#53646d;
+
+    left:255px;
+    top:105px;
+
+    transform-origin:left center;
+
+    transition:transform 1.8s ease;
+
+    border-bottom:3px solid #3dc5ff;
+}
+
+
+/* ============================= */
+/* BOTONES */
+/* ============================= */
+
+.botones-control{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+
+    gap:10px;
+
+    margin-top:20px;
+}
+
+.btn-control{
+    padding:17px 10px;
+
+    border:1px solid #344852;
+
+    background:#111b21;
+
+    color:#c4d2d9;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:.2s;
+}
+
+.btn-control:hover{
+    border-color:#3dc5ff;
+    color:#3dc5ff;
+}
+
+.btn-control.activo{
+    background:#123348;
+
+    border-color:#3dc5ff;
+
+    color:#66d6ff;
+
+    box-shadow:
+        inset 0 0 15px rgba(61,197,255,.15);
+}
+
+
+/* INDICADORES */
+
+.instrumento{
+    margin-top:25px;
+
+    padding:15px;
+
+    background:#05090c;
+
+    border:1px solid #1e3039;
+}
+
+.instrumento small{
+    color:#657a85;
+
+    letter-spacing:2px;
+
+    font-size:9px;
+}
+
+.valor{
+    margin-top:7px;
+
+    font-size:25px;
+
+    color:#42ff8b;
+
+    font-family:monospace;
+}
+
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+footer{
+    text-align:center;
+
+    color:#4f626d;
+
+    padding:25px;
+
+    font-size:10px;
+
+    letter-spacing:3px;
+}
+
+@media(max-width:850px){
+
+    .tarjetas{
+        grid-template-columns:1fr;
+    }
+
+    .estado-sistema{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .panel-simulador{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simulador de Flaps AN-32B</title>
+
+<link rel="stylesheet" href="estilo.css">
+
+</head>
+
+
+<body>
+
+
+<header class="barra-superior">
+
+<div>
+<span class="estado-dot"></span>
+SIMULADOR ACTIVO
+</div>
+
+<div>
+ANTONOV AN-32B
+</div>
+
+</header>
+
+
+<main class="simulador">
+
+
+<div class="cabecera-simulador">
+
+<div>
+
+<p class="subtitulo">
+MÓDULO DE ENTRENAMIENTO 01
+</p>
+
+<h1>SISTEMA DE FLAPS</h1>
+
+</div>
+
+<a href="index.html" class="volver">
+← MENÚ PRINCIPAL
+</a>
+
+</div>
+
+
+<div class="panel-simulador">
+
+
+<!-- AVION -->
+
+<section class="pantalla-avion">
+
+<div>
+
+<div class="avion-css">
+
+<div class="fuselaje"></div>
+
+<div class="ala"></div>
+
+<div
+class="flap-visual"
+id="flap">
+</div>
+
+</div>
+
+
+<div style="text-align:center">
+
+<p style="
+letter-spacing:3px;
+font-size:11px;
+color:#718792;
+">
+
+POSICIÓN ACTUAL
+
+</p>
+
+<div
+id="indicadorGrande"
+style="
+font-size:50px;
+font-family:monospace;
+color:#42ff8b;
+margin-top:10px;
+">
+
+0°
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- CONTROLES -->
+
+<aside class="panel-control">
+
+<h2>
+SELECTOR DE FLAPS
+</h2>
+
+
+<div class="botones-control">
+
+<button
+class="btn-control activo"
+onclick="moverFlap(0,this)">
+
+0°
+<br>
+RETRAÍDO
+
+</button>
+
+
+<button
+class="btn-control"
+onclick="moverFlap(15,this)">
+
+15°
+<br>
+DESPEGUE
+
+</button>
+
+
+<button
+class="btn-control"
+onclick="moverFlap(25,this)">
+
+25°
+<br>
+DESPEGUE
+
+</button>
+
+
+<button
+class="btn-control"
+onclick="moverFlap(38,this)">
+
+38°
+<br>
+ATERRIZAJE
+
+</button>
+
+</div>
+
+
+
+<div class="instrumento">
+
+<small>
+POSICIÓN FLAPS
+</small>
+
+<div
+class="valor"
+id="posicion">
+
+0°
+
+</div>
+
+</div>
+
+
+
+<div class="instrumento">
+
+<small>
+PRESIÓN SISTEMA PRINCIPAL
+</small>
+
+<div class="valor">
+
+150 kgf/cm²
+
+</div>
+
+</div>
+
+
+
+<div class="instrumento">
+
+<small>
+ESTADO
+</small>
+
+<div
+class="valor"
+id="estado">
+
+RETRAÍDOS
+
+</div>
+
+</div>
+
+
+
+<div class="instrumento">
+
+<small>
+CONFIGURACIÓN
+</small>
+
+<div
+class="valor"
+id="configuracion">
+
+VUELO
+
+</div>
+
+</div>
+
+
+
+<button
+class="btn-control"
+style="
+width:100%;
+margin-top:20px;
+border-color:#ffb638;
+color:#ffb638;
+"
+onclick="emergencia()">
+
+⚠ BAJADA DE EMERGENCIA 15°
+
+</button>
+
+
+</aside>
+
+</div>
+
+</main>
+
+
+<script>
+
+let posicionActual = 0;
+
+
+function moverFlap(grados,boton){
+
+    const flap =
+    document.getElementById("flap");
+
+    const indicador =
+    document.getElementById("posicion");
+
+    const indicadorGrande =
+    document.getElementById("indicadorGrande");
+
+    const estado =
+    document.getElementById("estado");
+
+    const configuracion =
+    document.getElementById("configuracion");
+
+
+    document
+    .querySelectorAll(".btn-control")
+    .forEach(b => b.classList.remove("activo"));
+
+
+    if(boton)
+        boton.classList.add("activo");
+
+
+    estado.innerHTML =
+    "EN MOVIMIENTO...";
+
+    estado.style.color =
+    "#ffd34d";
+
+
+    flap.style.transform =
+    "rotate("+grados+"deg)";
+
+
+    setTimeout(()=>{
+
+        posicionActual =
+        grados;
+
+        indicador.innerHTML =
+        grados+"°";
+
+        indicadorGrande.innerHTML =
+        grados+"°";
+
+
+        estado.style.color =
+        "#42ff8b";
+
+
+        if(grados===0){
+
+            estado.innerHTML =
+            "RETRAÍDOS";
+
+            configuracion.innerHTML =
+            "VUELO";
+
+        }
+
+
+        if(grados===15){
+
+            estado.innerHTML =
+            "EXTENDIDOS";
+
+            configuracion.innerHTML =
+            "DESPEGUE / EMERGENCIA";
+
+        }
+
+
+        if(grados===25){
+
+            estado.innerHTML =
+            "EXTENDIDOS";
+
+            configuracion.innerHTML =
+            "DESPEGUE";
+
+        }
+
+
+        if(grados===38){
+
+            estado.innerHTML =
+            "EXTENDIDOS";
+
+            configuracion.innerHTML =
+            "ATERRIZAJE";
+
+        }
+
+
+    },1800);
+
+}
+
+
+function emergencia(){
+
+    moverFlap(15,null);
+
+    document.getElementById("estado").innerHTML =
+    "SISTEMA AUXILIAR";
+
+}
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador del Sistema Hidráulico AN-32 | Plataforma Educativa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#122d3b;--navy2:#1b4658;--blue:#23789a;--cyan:#2aa9d2;
+  --green:#35a86b;--orange:#e99037;--red:#d84a46;--line:#d8e2e7;
+  --text:#20333c;--muted:#687d86;--bg:#f4f7f8;
+}
+body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{
+  height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;
+  background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 15px rgba(20,50,65,.08);
+}
+.brand{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--navy)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px var(--green)}}
+.institute{font-size:11px;font-weight:700;letter-spacing:2px;color:#71838b}
+main{width:min(1180px,92%);margin:34px auto 45px}
+.hero{text-align:center;margin-bottom:34px}
+.badge{display:inline-block;padding:7px 14px;border:1px solid #b8c9d0;border-radius:30px;background:#fff;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:2px}
+.hero h1{margin-top:15px;font-size:34px;letter-spacing:2px;color:var(--navy)}
+.hero h1 span{color:var(--blue)}
+.hero p{max-width:720px;margin:12px auto 0;color:var(--muted);font-size:14px;line-height:1.65}
+.group{margin-top:26px}
+.group-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:13px;padding:0 2px}
+.group-head h2{font-size:16px;letter-spacing:1.5px;color:var(--navy)}
+.group-head p{font-size:11px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{
+  position:relative;min-height:230px;padding:24px;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 7px 22px rgba(20,50,65,.07);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 34px rgba(20,50,65,.15);border-color:#8db5c5}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.module{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--accent)}
+.icon{
+  width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+  font-size:24px;background:color-mix(in srgb,var(--accent) 10%,white);color:var(--accent);
+}
+.card h3{margin-top:18px;font-size:20px;letter-spacing:.6px;color:var(--navy)}
+.card p{margin-top:9px;max-width:480px;color:var(--muted);font-size:13px;line-height:1.55}
+.features{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}
+.features span{padding:6px 9px;border-radius:20px;background:#f3f6f7;border:1px solid #e0e8eb;color:#58707a;font-size:9px;font-weight:700}
+.enter{margin-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:900;letter-spacing:1.2px;color:var(--accent)}
+.arrow{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:17px;transition:transform .25s}
+.card:hover .arrow{transform:translateX(4px)}
+.principal{--accent:#23789a}.auxiliar{--accent:#d84a46}.tren{--accent:#e99037}.flaps{--accent:#35a86b}
+.status{
+  margin-top:30px;padding:15px 22px;background:#fff;border:1px solid var(--line);border-radius:11px;
+  display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 5px 18px rgba(20,50,65,.05)
+}
+.status div{text-align:center;border-right:1px solid #e5ecef}.status div:last-child{border:0}
+.status small{display:block;color:#87979e;font-size:8px;letter-spacing:1.5px}
+.status strong{display:block;margin-top:5px;color:var(--navy);font-size:11px}.status .ok{color:var(--green)}
+footer{text-align:center;padding:20px;color:#82939a;font-size:9px;letter-spacing:2px}
+@media(max-width:760px){
+  header{padding:0 18px}.institute{display:none}.hero h1{font-size:27px}
+  .cards{grid-template-columns:1fr}.group-head{display:block}.group-head p{margin-top:6px}
+  .status{grid-template-columns:1fr 1fr;gap:15px}.status div{border:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span>PLATAFORMA EDUCATIVA DE ENTRENAMIENTO AERONÁUTICO</div>
+  <div class="institute">IESTPE - ETE • ANTONOV AN-32B</div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="badge">PLATAFORMA EDUCATIVA INTERACTIVA • AN-32</span>
+    <h1>SIMULADOR DEL <span>SISTEMA HIDRÁULICO AN-32</span></h1>
+    <p>Plataforma educativa diseñada para apoyar el aprendizaje y la comprensión del sistema hidráulico del avión AN-32 mediante simulaciones interactivas. Permite estudiar el sistema hidráulico principal y auxiliar, además de practicar la operación del tren de aterrizaje y los flaps.</p>
+  </section>
+
+  <section class="group">
+    <div class="group-head">
+      <h2>01 — SISTEMA HIDRÁULICO</h2>
+      <p>Seleccione el circuito hidráulico que desea visualizar.</p>
+    </div>
+    <div class="cards">
+      <a href="principal.html" class="card principal">
+        <div class="card-top"><span class="module">HIDRÁULICO • MÓDULO 01</span><span class="icon">◉</span></div>
+        <h3>SISTEMA HIDRÁULICO PRINCIPAL</h3>
+        <p>Visualización interactiva de la secuencia y circulación del fluido en el sistema hidráulico principal del Antonov AN-32B.</p>
+        <div class="features"><span>SECUENCIA ANIMADA</span><span>FLUJO HIDRÁULICO</span><span>DIAGRAMA INTERACTIVO</span></div>
+        <div class="enter"><span>INGRESAR AL SISTEMA PRINCIPAL</span><span class="arrow">→</span></div>
+      </a>
+
+      <a href="auxiliar.html" class="card auxiliar">
+        <div class="card-top"><span class="module">HIDRÁULICO • MÓDULO 02</span><span class="icon">◉</span></div>
+        <h3>SISTEMA HIDRÁULICO AUXILIAR</h3>
+        <p>Simulación del circuito hidráulico auxiliar, con recorrido secuencial y representación animada del fluido sobre el diagrama.</p>
+        <div class="features"><span>SECUENCIA 1 → 7</span><span>FLUIDO ANIMADO</span><span>CIRCUITO AUXILIAR</span></div>
+        <div class="enter"><span>INGRESAR AL SISTEMA AUXILIAR</span><span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head">
+      <h2>02 — SISTEMAS DE OPERACIÓN</h2>
+      <p>Seleccione un simulador para iniciar el entrenamiento.</p>
+    </div>
+    <div class="cards">
+      <a href="tren_de_aterrizaje.html" class="card tren">
+        <div class="card-top"><span class="module">OPERACIÓN • MÓDULO 03</span><span class="icon">⚙</span></div>
+        <h3>SIMULADOR DEL TREN DE ATERRIZAJE</h3>
+        <p>Entrenamiento interactivo del proceso de extensión, retracción e indicación del tren de aterrizaje.</p>
+        <div class="features"><span>UP</span><span>TRANSICIÓN</span><span>DOWN</span></div>
+        <div class="enter"><span>INICIAR SIMULADOR</span><span class="arrow">→</span></div>
+      </a>
+
+      <a href="flaps.html" class="card flaps">
+        <div class="card-top"><span class="module">OPERACIÓN • MÓDULO 04</span><span class="icon">✈</span></div>
+        <h3>SIMULADOR DE FLAPS</h3>
+        <p>Entrenamiento visual de la extensión y retracción de los flaps del Antonov AN-32B mediante posiciones seleccionables.</p>
+        <div class="features"><span>0°</span><span>15°</span><span>25°</span><span>38°</span></div>
+        <div class="enter"><span>INICIAR SIMULADOR</span><span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="status">
+    <div><small>AERONAVE</small><strong>ANTONOV AN-32B</strong></div>
+    <div><small>MÓDULOS</small><strong>04 SISTEMAS</strong></div>
+    <div><small>MODALIDAD</small><strong>ENTRENAMIENTO INTERACTIVO</strong></div>
+    <div><small>ESTADO</small><strong class="ok">● DISPONIBLE</strong></div>
+  </section>
+</main>
+
+<footer>PLATAFORMA EDUCATIVA • SIMULADOR DEL SISTEMA HIDRÁULICO AN-32 • IESTPE - ETE • 2026</footer>
+</body>
+</html>
